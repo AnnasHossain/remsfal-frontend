@@ -117,7 +117,7 @@ async function showWebPush(event: PushEvent) {
   await self.registration.showNotification('REMSFAL', {
     body,
     icon: '/android-chrome-192x192.png',
-    tag: WEB_PUSH_TAG + (issueId ?? 'general'),
+    tag: `${WEB_PUSH_TAG}${issueId ?? 'general'}-${crypto.randomUUID()}`,
     data: { issueId },
   });
 }
